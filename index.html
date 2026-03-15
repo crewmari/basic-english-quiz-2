@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Basic English Quiz — Units 7–10</title>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --color-bg: #ffffff;
+    --color-bg-secondary: #fff5f8;
+    --color-bg-tertiary: #ffeef4;
+    --color-text-primary: #2d0a18;
+    --color-text-secondary: #7a3350;
+    --color-text-tertiary: #c47a96;
+    --color-border: #f7ccd9;
+    --color-border-strong: #f0a0bb;
+    --color-purple: #c0185a;
+    --color-purple-dark: #8f0e40;
+    --color-purple-light: #ffe0ec;
+    --color-yellow: #f5c800;
+    --color-yellow-dark: #b38900;
+    --color-yellow-light: #fffbe0;
+    --color-green: #3B6D11;
+    --color-green-light: #EAF3DE;
+    --color-red: #A32D2D;
+    --color-red-light: #FCEBEB;
+    --radius: 10px;
+    --radius-lg: 14px;
+  }
+  body {
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    background: linear-gradient(135deg, #fde8f0 0%, #fff8dc 100%);
+    color: var(--color-text-primary);
+    min-height: 100vh;
+    display: flex;
+    align-items: flex-start;
+    justify-content: center;
+    padding: 2rem 1rem;
+  }
+  .wrapper { width: 100%; max-width: 660px; }
+  .screen { display: none; }
+  .screen.active { display: block; }
+
+  /* Cards */
+  .card {
+    background: var(--color-bg);
+    border: 0.5px solid var(--color-border);
+    border-radius: var(--radius-lg);
+    padding: 2rem;
+    margin-bottom: 1rem;
+  }
+  .top-label {
+    font-size: 12px;
+    color: var(--color-text-tertiary);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    margin-bottom: 0.5rem;
+  }
+  h1 { font-size: 26px; font-weight: 600; color: var(--color-text-primary); margin-bottom: 0.5rem; }
+  p { font-size: 15px; color: var(--color-text-secondary); line-height: 1.7; }
+
+  /* Name input */
+  .input-name {
+    width: 100%; padding: 11px 14px;
+    border: 0.5px solid var(--color-border-strong);
+    border-radius: var(--radius); font-size: 15px;
+    background: var(--color-bg); color: var(--color-text-primary);
+    margin: 1rem 0; outline: none; transition: border-color 0.15s;
+  }
+  .input-name:focus { border-color: var(--color-purple); }
+
+  /* Buttons */
+  .btn {
+    display: inline-flex; align-items: center; gap: 6px;
+    padding: 10px 22px; border: 0.5px solid var(--color-border-strong);
+    border-radius: var(--radius); background: var(--color-bg);
+    color: var(--color-text-primary); font-size: 15px; cursor: pointer;
+    transition: background 0.15s, transform 0.1s;
+  }
+  .btn:hover { background: var(--color-bg-secondary); }
+  .btn:active { transform: scale(0.98); }
+  .btn-primary {
+    background: var(--color-purple); color: #fff;
+    border-color: var(--color-purple);
+  }
+  .btn-primary:hover { background: var(--color-purple-dark); border-color: var(--color-purple-dark); }
+  .btn-row { display: flex; gap: 10px; margin-top: 1.25rem; flex-wrap: wrap; }
+
+  /* Progress */
+  .progress-wrap { margin-bottom: 1.5rem; }
+  .progress-meta { display: flex; justify-content: space-between; font-size: 12px; color: var(--color-text-tertiary); margin-bottom: 6px; }
+  .progress-bar { height: 5px; background: var(--color-border); border-radius: 3px; overflow: hidden; }
+  .progress-fill { height: 100%; background: var(--color-purple); border-radius: 3px; transition: width 0.35s ease; }
+
+  /* Section label */
+  .section-label {
+    display: inline-block; font-size: 11px; font-weight: 600;
+    color: var(--color-yellow-dark); background: var(--color-yellow-light);
+    border: 1px solid var(--color-yellow);
+    padding: 3px 10px; border-radius: 20px; margin-bottom: 1rem;
+    letter-spacing: 0.05em; text-transform: uppercase;
+  }
+
+  /* Question card */
+  .q-card {
+    background: var(--color-bg);
+    border: 0.5px solid var(--color-border);
+    border-radius: var(--radius-lg);
+    padding: 1.25rem;
+    margin-bottom: 0.75rem;
+  }
+  .q-num { font-size: 12px; color: var(--color-text-tertiary); margin-bottom: 6px; }
+  .q-text { font-size: 16px; font-weight: 500; color: var(--color-text-primary); line-height: 1.5; margin-bottom: 1rem; }
+
+  /* Options */
+  .opt-row { display: flex; flex-direction: column; gap: 7px; }
+  .opt {
+    display: flex; align-items: center; gap: 10px;
+    padding: 10px 12px;
+    border: 0.5px solid var(--color-border);
+    border-radius: var(--radius); cursor: pointer;
+    font-size: 14px; color: var(--color-text-primary);
+    transition: background 0.12s, border-color 0.12s;
+    user-select: none;
+  }
+  .opt:hover { background: var(--color-bg-secondary); }
+  .opt.selected { border-color: var(--color-purple); background: var(--color-purple-light); color: var(--color-purple-dark); font-weight: 500; }
+  .opt input[type=radio] { display: none; }
+
+  /* Text inputs */
+  .text-input {
+    width: 100%; padding: 9px 12px;
+    border: 0.5px solid var(--color-border-strong);
+    border-radius: var(--radius); font-size: 14px;
+    background: var(--color-bg); color: var(--color-text-primary);
+    outline: none; transition: border-color 0.15s;
+  }
+  .text-input:focus { border-color: var(--color-purple); }
+
+  /* Match */
+  .match-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; align-items: center; margin-bottom: 8px; }
+  .match-word {
+    font-size: 14px; font-weight: 500; color: var(--color-text-primary);
+    padding: 9px 12px; border: 0.5px solid var(--color-border);
+    border-radius: var(--radius); background: var(--color-bg-secondary);
+  }
+  .match-select {
+    width: 100%; padding: 8px 10px;
+    border: 0.5px solid var(--color-border-strong);
+    border-radius: var(--radius); font-size: 14px;
+    background: var(--color-bg); color: var(--color-text-primary); outline: none;
+  }
+  .match-select:focus { border-color: var(--color-purple); }
+
+  /* Doa box */
+  .doa-box {
+    background: var(--color-yellow-light);
+    border-left: 3px solid var(--color-yellow);
+    padding: 1.25rem 1.5rem;
+    margin: 1rem 0;
+    font-size: 15px; color: var(--color-text-primary);
+    line-height: 1.9; font-style: italic;
+    border-radius: 0 var(--radius) var(--radius) 0;
+  }
+
+  /* Score screen */
+  .score-hero { text-align: center; padding: 1.5rem 0; }
+  .score-big { font-size: 56px; font-weight: 700; color: var(--color-purple); line-height: 1; }
+  .score-denom { font-size: 24px; color: var(--color-text-tertiary); font-weight: 400; }
+  .score-pct { font-size: 16px; color: var(--color-text-secondary); margin-top: 0.5rem; }
+  .score-msg { font-size: 15px; color: var(--color-text-primary); margin-top: 0.25rem; font-weight: 500; }
+
+  /* Result items */
+  .result-item { font-size: 13px; padding: 8px 0; border-bottom: 0.5px solid var(--color-border); line-height: 1.6; }
+  .result-item:last-child { border-bottom: none; }
+  .badge { display: inline-block; padding: 2px 8px; border-radius: 20px; font-size: 11px; font-weight: 600; margin-left: 6px; vertical-align: middle; }
+  .badge-c { background: var(--color-green-light); color: var(--color-green); }
+  .badge-w { background: var(--color-red-light); color: var(--color-red); }
+  .result-detail { font-size: 12px; color: var(--color-text-tertiary); margin-top: 3px; }
+
+  @media (max-width: 500px) {
+    .match-row { grid-template-columns: 1fr; }
+    h1 { font-size: 22px; }
+  }
+</style>
+</head>
+<body>
+<div class="wrapper">
+
+  <!-- Screen 0: Name -->
+  <div id="s0" class="screen active">
+    <div class="card">
+      <div class="top-label">Basic English · Units 7–10</div>
+      <h1>Daily Routines Quiz</h1>
+      <p style="margin-top:0.5rem">Present simple, negatives, questions, and daily vocabulary.</p>
+      <label style="font-size:14px;color:var(--color-text-secondary);display:block;margin-top:1.5rem">Your name</label>
+      <input class="input-name" id="nameInput" type="text" placeholder="Write your name here..." />
+      <button class="btn btn-primary" onclick="goScreen(1)">Continue →</button>
+    </div>
+  </div>
+
+  <!-- Screen 1: Doa -->
+  <div id="s1" class="screen">
+    <div class="card">
+      <div class="top-label">Doa sebelum belajar</div>
+      <h1>Baca doa ini sebelum mulai</h1>
+
+      <div class="doa-box" style="text-align:center;margin-top:1.25rem">
+        <div style="font-size:26px;line-height:2;font-family:'Times New Roman',serif;direction:rtl;color:var(--color-purple-dark);font-style:normal;font-weight:600;margin-bottom:0.75rem">
+          اللَّهُمَّ انْفَعْنِي بِمَا عَلَّمْتَنِي وَ عَلِّمْنِي مَا يَنْفَعُنِي وَ زِدْنِي عِلْمًا
+        </div>
+        <div style="font-size:14px;font-style:italic;color:var(--color-text-secondary);margin-bottom:0.5rem;font-family:'Segoe UI',sans-serif">
+          "Allahumma infa'nii bimaa 'allamtanii wa 'allimnii maa yanfa'uunii wa zidnii 'ilmaa."
+        </div>
+        <div style="font-size:13px;color:var(--color-text-tertiary);font-style:normal;font-family:'Segoe UI',sans-serif">
+          "Ya Allah, berilah aku manfaat dari apa yang telah Engkau ajarkan kepadaku, ajarkanlah aku apa yang bermanfaat bagiku, dan tambahkanlah ilmu kepadaku."
+        </div>
+      </div>
+
+      <div style="background:var(--color-purple-light);border-radius:var(--radius);padding:0.85rem 1rem;margin-top:1rem">
+        <p style="font-size:13px;color:var(--color-purple-dark);line-height:1.7;font-style:italic">
+          "I take this quiz to review myself — not to compete with anyone. Every mistake is a chance to grow."
+        </p>
+      </div>
+
+      <p style="font-size:13px;color:var(--color-text-tertiary);margin-top:1rem">Tarik napas. Hembuskan. Kamu siap. ✨</p>
+      <div class="btn-row">
+        <button class="btn btn-primary" onclick="goScreen(2)">Mulai kuis →</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Screen 2: Quiz -->
+  <div id="s2" class="screen">
+    <div class="progress-wrap">
+      <div class="progress-meta">
+        <span id="progLabel">Question 1 of 25</span>
+        <span id="progPct">0%</span>
+      </div>
+      <div class="progress-bar"><div class="progress-fill" id="prog" style="width:0%"></div></div>
+    </div>
+    <div id="quizContent"></div>
+    <div class="btn-row">
+      <button class="btn" id="prevBtn" onclick="navigate(-1)" style="display:none">← Back</button>
+      <button class="btn btn-primary" id="nextBtn" onclick="navigate(1)">Next →</button>
+    </div>
+  </div>
+
+  <!-- Screen 3: Score -->
+  <div id="s3" class="screen">
+    <div class="card">
+      <div class="score-hero">
+        <p style="font-size:15px;color:var(--color-text-secondary);margin-bottom:0.5rem" id="scoreGreet"></p>
+        <div class="score-big" id="scoreBig"></div>
+        <div class="score-pct" id="scorePct"></div>
+        <div class="score-msg" id="scoreMsg"></div>
+      </div>
+    </div>
+    <div class="card">
+      <p style="font-size:14px;font-weight:600;color:var(--color-text-primary);margin-bottom:0.75rem">Full review</p>
+      <div id="resultDetails"></div>
+    </div>
+    <div class="btn-row">
+      <button class="btn btn-primary" onclick="restart()">Try again</button>
+    </div>
+  </div>
+
+</div>
+
+<script>
+const SECTIONS=[
+  {type:'mc',label:'Part 1: Multiple Choice',questions:[
+    {q:'She ___ dinner in the evening.',opts:['eat','eats','eating','eated'],ans:1},
+    {q:'He ___ up at 7 o\'clock.',opts:['wake','wakes','waking','woked'],ans:1},
+    {q:'I go to work ___ Mondays.',opts:['in','at','on','from'],ans:2},
+    {q:'They ___ work at 5pm.',opts:['leave','leaves','leaving','leaved'],ans:0},
+    {q:'They ___ go to work on Sundays.',opts:['don\'t','doesn\'t','isn\'t','aren\'t'],ans:0},
+    {q:'She ___ drink coffee.',opts:['don\'t','doesn\'t','isn\'t','aren\'t'],ans:1},
+    {q:'She ___ not an engineer.',opts:['do','does','is','are'],ans:2},
+    {q:'___ you play tennis on Wednesdays?',opts:['Is','Are','Do','Does'],ans:2},
+    {q:'He ___ not work outside.',opts:['do','does','is','are'],ans:1},
+    {q:'I go to the gym twice ___ week.',opts:['in a','at a','on a','a'],ans:3}
+  ]},
+  {type:'written',label:'Part 2: Written Answer',questions:[
+    {q:'Rewrite as a question: "She is a nurse."',ans:'Is she a nurse?'},
+    {q:'Correct the error: "We doesn\'t go to school on Sundays."',ans:"We don't go to school on Sundays."},
+    {q:'Write the negative: "I eat lunch at noon." (use "do not")',ans:"I do not eat lunch at noon."},
+    {q:'Fill in: "My wife ___ (start) work at 7am."',ans:'starts'},
+    {q:'Fill in: "They go to work ___ Monday ___ Friday."',ans:'from / to'}
+  ]},
+  {type:'fitb',label:'Part 3: Fill in the Blank',questions:[
+    {q:'Michael ___ up at 7am.',ans:'gets',hint:'(get)'},
+    {q:'She ___ (watch) TV on Sundays.',ans:'watches',hint:''},
+    {q:'I work from Monday ___ Friday.',ans:'to',hint:'preposition'},
+    {q:'Ethan ___ (go) to work at 5am.',ans:'goes',hint:''},
+    {q:'We eat dinner at 7:30pm ___ day.',ans:'every',hint:'frequency'}
+  ]},
+  {type:'match',label:'Part 4: Vocabulary Match',
+   words:['wake up','brush your teeth','buy groceries','cook dinner','clear the table'],
+   definitions:['Remove used plates and dishes after eating','Prepare a meal in the kitchen','Open your eyes and stop sleeping','Use a toothbrush for dental care','Buy food at the shop'],
+   ans:[2,3,4,1,0]},
+  {type:'written',label:'Part 5: Rewrite as a Question',questions:[
+    {q:'Rewrite as a question: "He is a doctor."',ans:'Is he a doctor?'},
+    {q:'Rewrite as a question: "They are nurses."',ans:'Are they nurses?'},
+    {q:'Rewrite as a question: "You walk to school every day."',ans:'Do you walk to school every day?'},
+    {q:'Rewrite as a question: "She works on Saturdays."',ans:'Does she work on Saturdays?'},
+    {q:'Rewrite as a question: "Your parents are engineers."',ans:'Are your parents engineers?'}
+  ]}
+];
+
+const TOTAL=30;
+let currentSec=0,currentQ=0,answers={};
+
+function goScreen(n){
+  if(n===1){
+    const nm=document.getElementById('nameInput').value.trim();
+    if(!nm){alert('Please write your name first!');return;}
+  }
+  document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
+  document.getElementById('s'+n).classList.add('active');
+  if(n===2)renderQuestion();
+}
+
+function getGlobalIdx(){
+  let c=0;
+  for(let s=0;s<currentSec;s++){
+    const sec=SECTIONS[s];
+    c+=sec.type==='match'?sec.words.length:sec.questions.length;
+  }
+  return SECTIONS[currentSec].type==='match'?c:c+currentQ;
+}
+
+function isLastQuestion(){
+  const sec=SECTIONS[currentSec];
+  const isLastSec=currentSec===SECTIONS.length-1;
+  if(sec.type==='match')return isLastSec;
+  return isLastSec&&currentQ===sec.questions.length-1;
+}
+
+function renderQuestion(){
+  const gIdx=getGlobalIdx();
+  const pct=Math.round((gIdx/TOTAL)*100);
+  document.getElementById('prog').style.width=pct+'%';
+  document.getElementById('progLabel').textContent='Question '+(gIdx+1)+' of '+TOTAL;
+  document.getElementById('progPct').textContent=pct+'%';
+  const sec=SECTIONS[currentSec];
+  const html=[];
+  html.push('<div class="section-label">'+sec.label+'</div>');
+  if(sec.type==='mc'){
+    const qd=sec.questions[currentQ];
+    html.push('<div class="q-card"><div class="q-num">Question '+(gIdx+1)+'</div><div class="q-text">'+qd.q+'</div><div class="opt-row">');
+    qd.opts.forEach((o,i)=>{
+      const sel=answers[gIdx]===i?'selected':'';
+      html.push('<label class="opt '+sel+'" onclick="selectMC('+gIdx+','+i+',this)"><input type="radio" />'+String.fromCharCode(65+i)+'. '+o+'</label>');
+    });
+    html.push('</div></div>');
+  } else if(sec.type==='written'){
+    const qd=sec.questions[currentQ];
+    const val=(answers[gIdx]||'').replace(/"/g,'&quot;');
+    html.push('<div class="q-card"><div class="q-num">Question '+(gIdx+1)+'</div><div class="q-text">'+qd.q+'</div><input class="text-input" type="text" value="'+val+'" placeholder="Write your answer..." oninput="answers['+gIdx+']=this.value" /></div>');
+  } else if(sec.type==='fitb'){
+    const qd=sec.questions[currentQ];
+    const val=(answers[gIdx]||'').replace(/"/g,'&quot;');
+    const hint=qd.hint?'<span style="color:var(--color-text-tertiary);font-size:13px"> '+qd.hint+'</span>':'';
+    html.push('<div class="q-card"><div class="q-num">Question '+(gIdx+1)+'</div><div class="q-text">'+qd.q+hint+'</div><input class="text-input" type="text" value="'+val+'" placeholder="Fill in the blank..." oninput="answers['+gIdx+']=this.value" /></div>');
+  } else if(sec.type==='match'){
+    const saved=answers[gIdx]||{};
+    html.push('<div class="q-card"><div class="q-num">Questions '+(gIdx+1)+'–'+(gIdx+5)+' of '+TOTAL+'</div><div class="q-text">Match each word with its correct definition.</div>');
+    sec.words.forEach((w,i)=>{
+      const selVal=saved[i]!==undefined?saved[i]:'';
+      html.push('<div class="match-row"><div class="match-word">'+w+'</div><select class="match-select" onchange="saveMatch('+gIdx+','+i+',this.value)"><option value="">— choose —</option>'+sec.definitions.map((d,di)=>'<option value="'+di+'"'+(selVal==di?' selected':'')+'>'+d+'</option>').join('')+'</select></div>');
+    });
+    html.push('</div>');
+  }
+  document.getElementById('quizContent').innerHTML=html.join('');
+  document.getElementById('prevBtn').style.display=gIdx>0?'inline-flex':'none';
+  document.getElementById('nextBtn').textContent=isLastQuestion()?'Submit quiz ✓':'Next →';
+}
+
+function selectMC(gIdx,i,el){
+  answers[gIdx]=i;
+  el.closest('.opt-row').querySelectorAll('.opt').forEach(o=>o.classList.remove('selected'));
+  el.classList.add('selected');
+}
+
+function saveMatch(gIdx,wordIdx,val){
+  if(!answers[gIdx])answers[gIdx]={};
+  answers[gIdx][wordIdx]=parseInt(val);
+}
+
+function navigate(dir){
+  if(dir===1&&isLastQuestion()){submitQuiz();return;}
+  const sec=SECTIONS[currentSec];
+  if(dir===1){
+    if(sec.type!=='match'&&currentQ<sec.questions.length-1){currentQ++;}
+    else if(currentSec<SECTIONS.length-1){currentSec++;currentQ=0;}
+  } else {
+    if(currentQ>0){currentQ--;}
+    else if(currentSec>0){currentSec--;const ps=SECTIONS[currentSec];currentQ=ps.type==='match'?0:ps.questions.length-1;}
+  }
+  renderQuestion();
+}
+
+function submitQuiz(){
+  let score=0,details=[];
+  let gIdx=0;
+  SECTIONS.forEach(sec=>{
+    if(sec.type==='mc'){
+      sec.questions.forEach(qd=>{
+        const correct=answers[gIdx]===qd.ans;
+        if(correct)score+=2;
+        details.push({label:'Q'+(gIdx+1)+': '+qd.q,correct,ca:qd.opts[qd.ans],ua:qd.opts[answers[gIdx]]||'(no answer)'});
+        gIdx++;
+      });
+    } else if(sec.type==='written'||sec.type==='fitb'){
+      sec.questions.forEach(qd=>{
+        const ua=(answers[gIdx]||'').trim().toLowerCase().replace(/[?.!]/g,'');
+        const ca=qd.ans.toLowerCase().replace(/[?.!]/g,'');
+        const correct=ua===ca;
+        if(correct)score+=2;
+        details.push({label:'Q'+(gIdx+1)+': '+qd.q,correct,ca:qd.ans,ua:answers[gIdx]||'(no answer)'});
+        gIdx++;
+      });
+    } else if(sec.type==='match'){
+      const saved=answers[gIdx]||{};
+      sec.words.forEach((w,wi)=>{
+        const correct=saved[wi]===sec.ans[wi];
+        if(correct)score+=2;
+        details.push({label:'Match: "'+w+'"',correct,ca:sec.definitions[sec.ans[wi]],ua:saved[wi]!==undefined?sec.definitions[saved[wi]]:'(no answer)'});
+        gIdx++;
+      });
+    }
+  });
+  const name=document.getElementById('nameInput').value.trim();
+  const pct=Math.round((score/60)*100);
+  let msg='Keep practicing — every step counts!';
+  if(pct>=90)msg='Outstanding! You know this material very well.';
+  else if(pct>=75)msg='Great work! A few areas left to polish.';
+  else if(pct>=60)msg='Good effort! Review the sections you missed.';
+  document.getElementById('scoreGreet').textContent='Well done, '+name+'!';
+  document.getElementById('scoreBig').innerHTML=score+'<span class="score-denom">/60</span>';
+  document.getElementById('scorePct').textContent=pct+'%';
+  document.getElementById('scoreMsg').textContent=msg;
+  const dhtml=details.map(d=>'<div class="result-item">'+d.label+'<span class="badge '+(d.correct?'badge-c':'badge-w')+'">'+(d.correct?'correct':'wrong')+'</span>'+(d.correct?'':'<div class="result-detail">Your answer: <em>'+d.ua+'</em> &nbsp;·&nbsp; Correct: <strong>'+d.ca+'</strong></div>')+'</div>').join('');
+  document.getElementById('resultDetails').innerHTML=dhtml;
+  goScreen(3);
+}
+
+function restart(){
+  currentSec=0;currentQ=0;answers={};
+  document.getElementById('nameInput').value='';
+  goScreen(0);
+}
+</script>
+</body>
+</html>
